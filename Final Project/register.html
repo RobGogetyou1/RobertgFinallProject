@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rob’s Gym — Membership</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand">ROB’S GYM</div>
+    <nav class="main-nav">
+      <a href="index.html">ABOUT</a>
+      <a href="classes.html">CLASSES</a>
+      <a href="register.html" class="active">CONTACT</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1 class="headline-orange">MEMBERSHIP REGISTRATION</h1>
+
+    <p id="formMessage"></p>
+
+    <form id="membershipForm">
+      <label>Full Name</label>
+      <input id="name" type="text">
+
+      <label>Email Address</label>
+      <input id="email" type="email">
+
+      <label>Phone Number</label>
+      <input id="phone" type="tel">
+
+      <label>Age</label>
+      <input id="age" type="number">
+
+      <label>City</label>
+      <input id="city" type="text">
+
+      <label>State</label>
+      <input id="state" type="text">
+
+      <label>Membership Option</label>
+      <select id="membership">
+        <option value="">Select an option</option>
+        <option>Monthly</option>
+        <option>Quarterly</option>
+        <option>Annual</option>
+      </select>
+
+      <label>Preferred Workout Type</label>
+      <select id="workout">
+        <option value="">Select a workout</option>
+        <option>Yoga</option>
+        <option>HIIT</option>
+        <option>Strength Training</option>
+        <option>Boxing</option>
+        <option>Cardio</option>
+      </select>
+
+      <label>Preferred Trainer</label>
+      <input id="trainer" type="text">
+
+      <button class="btn-orange" type="submit">SUBMIT</button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("membershipForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fields = [
+        "name",
+        "email",
+        "phone",
+        "age",
+        "city",
+        "state",
+        "membership",
+        "workout",
+        "trainer"
+      ];
+
+      let allFilled = true;
+
+      for (let i = 0; i < fields.length; i++) {
+        const value = document.getElementById(fields[i]).value.trim();
+        if (!value) {
+          allFilled = false;
+          break;
+        }
+      }
+
+      const message = document.getElementById("formMessage");
+
+      if (!allFilled) {
+        message.textContent = "Fields are still missing.";
+        message.style.color = "red";
+      } else {
+        message.textContent = "Thank you for submitting it.";
+        message.style.color = "green";
+        document.getElementById("membershipForm").reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
